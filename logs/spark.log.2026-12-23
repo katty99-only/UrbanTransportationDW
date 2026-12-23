@@ -1,0 +1,62 @@
+2026-12-23 23:00:29 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:00:56 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:01:18 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:01:57 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:02:22 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:03:19 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:04:07 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:04:48 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:04:58 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:05:27 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:05:37 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:16:09 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:16:30 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:16:54 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:18:35 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:19:03 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:19:09 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:19:33 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:21:05 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:21:41 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:22:58 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:23:35 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:24:05 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:26:09 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:26:22 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:26:54 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:27:12 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:27:39 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:28:16 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:28:57 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:29:20 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:29:48 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:30:08 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:30:43 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:30:55 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:31:57 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:32:06 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:32:35 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:32:41 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:32:46 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:33:06 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:33:33 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:34:04 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:36:00 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:37:43 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:38:03 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:38:12 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:39:55 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:40:07 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:40:38 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:40:49 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:41:16 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:41:26 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:42:14 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:42:25 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:42:54 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:43:19 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:46:20 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:47:23 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:49:01 | INFO    | spark | SparkSession 已停止
+2026-12-23 23:56:33 | INFO    | spark | SparkSession 已启动: version=4.0.5 master=local[4]
+2026-12-23 23:58:37 | INFO    | spark | SparkSession 已停止

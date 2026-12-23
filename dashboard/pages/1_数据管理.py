@@ -32,7 +32,7 @@ if guard(batches):
     # 同一文件重复导入会留下多条批次记录，汇总口径取每个文件最近一次的批次
     latest = show.sort_values("导入时间").groupby("文件名", as_index=False).last()
     c1, c2, c3 = st.columns(3)
-    c1.metric("批次数", len(show))
+    c1.metric("原始文件数", f"{latest['文件名'].nunique()} 个", help=f"含历史批次共 {len(show)} 次导入记录")
     c2.metric("累计导入行数", fmt_int(latest["行数"].sum()))
     c3.metric("累计数据量(MB)", f"{latest['大小(MB)'].sum():.1f}")
     st.caption("汇总口径：每个原始文件取最近一次导入批次，避免重复执行导致累计翻倍。")

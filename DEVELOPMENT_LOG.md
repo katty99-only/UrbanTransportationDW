@@ -128,3 +128,80 @@
 - `scripts/run_sql.py`：注册 11 个临时视图，解析头部元信息（`@id/@name/@layer/@source/@desc`），逐条执行，结果写 `reports/sql_results/`，登记 `metadata.sql_results`，生成 `reports/sql_catalog.md`
 
 **观察**：A01 每日出行量在 918 万行上执行 3.60 s，符合预期。
+
+**结果**：25/25 成功，总耗时 43.1 s，结果 CSV 与 `reports/sql_catalog.md` 落盘。
+
+---
+
+## 第 8 轮：质量检查与时区口径修正
+
+**变更**：`monitoring/quality.py` 新增 22 项检查（8 类），单次聚合完成空值/越界/时间/唯一性统计。
+
+**结果**：22/22 通过。
+
+**发现问题**：报告显示时间范围 `2024-01-01 13:00:00 ~ 2024-04-01 11:59:59`，与数据实际覆盖（01-01 00:00 ~ 03-31 23:59，纽约本地）不符。
+
+**定位**：SQL 字符串口径验证为 `2024-01-01 00:00:00 ~ 2024-03-31 23:59:59`（正确）。根因是 **PySpark 将 TimestampType 转 Python datetime 时使用 JVM 默认时区（Asia/Shanghai），而非 `spark.sql.session.timeZone`（America/New_York）**，导致 +8 小时偏移。这是个容易误导的隐蔽坑。
+
+**修复**：质量检查改为在 SQL 侧 `date_format()` 格式化成字符串后取回，避免 Python 层时区重解释。
+
+---
+
+## 第 9 轮：性能基准（含一次真实失败与修复）
+
+**首次失败**：`ClassCastException: ArrayList cannot be cast to String`。原因 `spark.read.parquet([...])` 传入 Python list，`DataFrameReader.parquet(*paths)` 需要可变参数。改为 `parquet(*paths)` 后通过。
+
+**结果（真实测量）**：
+
+| 规模 | Pandas | PySpark | 倍数 |
+|---|---|---|---|
+| 1 个月 296 万行 | 0.16 s / 365 MB | 2.68 s / 1.36 GB | 17.11× |
+| 3 个月 955 万行 | 0.51 s / 888 MB | 0.99 s / 1.47 GB | 1.93× |
+
+**结论（如实记录）**：本机小数据下 Pandas 更快，Spark 的固定开销随规模从 17.1× 摊薄到 1.9×；未夸大 Spark 性能，限制条件写入 `docs/performance_report.md`。
+
+---
+
+## 第 10 轮：pytest 全量（66 用例）与 7 个测试缺陷修复
+
+**首轮**：多失败。逐项定位与修复：
+
+| 问题 | 根因 | 修复 |
+|---|---|---|
+| 25 条 SQL 用例全 ERROR（`COLUMN_ALREADY_EXISTS: data_month`） | 测试构造隔离区视图时 `.select("data_month","*")` 重复列 | 去掉多余 select |
+| `dwd_sample_df.count()==0` | 样本取原始文件前 2 万行，均为 2002/2003 错年记录；且 pandas→Spark 中转按 JVM 时区重解释时间 | 改为 Spark 直接读 Parquet + 月份窗口过滤后取样 |
+| R2 断言 2 != 1 | R4 用例 dropoff==pickup 先命中 R2 | R4 用例改为 10 秒时长 |
+| 区域维表断言失败 | 官方 CSV 带引号 | 用 csv 模块解析 |
+| `test_dwd_strictly_within_month_window` AnalysisException | 误用 `spark.sql("date_format(...)")` 当列表达式 | 改 `F.date_format` |
+| DWD 字段断言缺 data_month | 分区列只在目录名 | 断言排除分区列 |
+| ODS 分区目录检查失败 | `build_ods` 写入 `ODS_PATH / ODS_TABLE` 造成同名嵌套 | 修正路径，清理后重建全链路 |
+
+**结果**：66/66 通过。重建过程中 ODS/DWD/DWS/ADS/SQL/质量全部重跑，数据口径未变（DWD 仍为 9,184,665 行 / 3.873%）。
+
+---
+
+## 第 11 轮：看板联调与 6 个展示缺陷修复
+
+| 现象 | 修复 |
+|---|---|
+| 侧边栏首项显示 "app" | 入口文件改名 `dashboard/首页总览.py`，同步 `start_app.py`、README、部署文档 |
+| KPI「总营收」数字换行 | 新增 `fmt_money()` → `$252.3M`，精确值放 hint |
+| 数据质量页 `KeyError: 'table'` | ORM 字段为 `table_name`，修正取列与错误文案 |
+| 性能页内存列显示字节 | 展示前 `/2**20` |
+| SQL 中心显示 50 条（重复执行累积） | 数据层按 `query_id` 取最近一次执行 |
+| 数据管理页累计行数翻倍 | 汇总口径改为每文件取最近批次 + 说明 |
+
+**截图**：8 张核心页面截图落盘 `reports/screenshots/`。
+
+---
+
+## 第 12 轮：文档、数据字典与 Git
+
+**新增文档**：`docs/architecture.md`、`database_design.md`、`etl_design.md`、`test_report.md`、`performance_report.md`、`deployment.md`、`demo_video_script.md`、`resume_bullet.md`、`README.md`、`PROJECT_PROGRESS.md`（本文件持续更新）。
+
+**数据字典**：`warehouse/dictionary/generate_dictionary.py` 从真实 Parquet schema 生成 236 字段 → `docs/data_dictionary.md` + CSV。
+
+**Git**：`git init` + 首次提交（119 个文件）。`.gitignore` 排除 `.venv`、数据湖、元数据库、日志、大体积结果 CSV，保留报告 JSON 与截图作为证据。
+
+**清理**：删除 8 个临时诊断脚本与 2 个 smoke parquet。
+

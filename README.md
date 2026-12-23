@@ -120,7 +120,32 @@ python scripts\start_app.py            # http://localhost:8501
 | `docs/demo_video_script.md` | 演示视频分镜脚本 |
 | `docs/resume_bullet.md` | 可写入简历的项目描述 |
 
-## 八、已知限制
+## 八、界面截图
+
+| 页面 | 截图 |
+|---|---|
+| 首页总览 | `reports/screenshots/01_首页总览.png` |
+| 数据管理 | `reports/screenshots/02_数据管理.png` |
+| ETL 任务 | `reports/screenshots/03_ETL任务.png` |
+| 数据仓库 | `reports/screenshots/04_数据仓库.png` |
+| SQL 分析中心 | `reports/screenshots/05_SQL分析中心.png` |
+| 时空分析 | `reports/screenshots/06_时空分析.png` |
+| 数据质量 | `reports/screenshots/07_数据质量.png` |
+| 性能与监控 | `reports/screenshots/08_性能与监控.png` |
+
+## 九、验证结果
+
+| 验收项 | 结果 |
+|---|---|
+| 下载与校验 | 3 个月 Parquet + 区域维表，SHA256 清单，19 列 schema 一致 |
+| 四层建仓 | ODS 9,554,778 → DWD 9,184,665 → DWS 454 → ADS 12 表，全部落盘 |
+| 数量守恒 | ODS = DWD + 隔离(370,112) + 去重(1)，差额 0 |
+| 25 条 SQL | 25/25 成功，总耗时 43.1 s（全量数据） |
+| 数据质量 | 22 项检查全部通过（100%） |
+| 自动化测试 | 66 个用例全部通过 |
+| 看板 | 11 个页面/视图，全部直连 ADS 表 |
+
+## 十、已知限制
 
 - 仅 3 个月数据，同比（YoY）分析无对照年份，A18 会返回空结果（SQL 内已注明）
 - 本机未安装 PostgreSQL，服务层使用 SQLite；切换只需改 `DATABASE_URL`

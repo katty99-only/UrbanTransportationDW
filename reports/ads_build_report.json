@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-23T23:41:15",
+  "tables": [
+    {
+      "table": "ads_kpi_overview",
+      "rows": 1,
+      "sql_file": "01_ads_kpi_overview.sql"
+    },
+    {
+      "table": "ads_daily_trend",
+      "rows": 91,
+      "sql_file": "02_ads_daily_trend.sql"
+    },
+    {
+      "table": "ads_monthly_trend",
+      "rows": 3,
+      "sql_file": "03_ads_monthly_trend.sql"
+    },
+    {
+      "table": "ads_hourly_demand",
+      "rows": 48,
+      "sql_file": "04_ads_hourly_demand.sql"
+    },
+    {
+      "table": "ads_peak_periods",
+      "rows": 5,
+      "sql_file": "05_ads_peak_periods.sql"
+    },
+    {
+      "table": "ads_zone_ranking",
+      "rows": 30,
+      "sql_file": "06_ads_zone_ranking.sql"
+    },
+    {
+      "table": "ads_weekday_vs_weekend",
+      "rows": 2,
+      "sql_file": "07_ads_weekday_vs_weekend.sql"
+    },
+    {
+      "table": "ads_payment_mix",
+      "rows": 5,
+      "sql_file": "08_ads_payment_mix.sql"
+    },
+    {
+      "table": "ads_distance_distribution",
+      "rows": 6,
+      "sql_file": "09_ads_distance_distribution.sql"
+    },
+    {
+      "table": "ads_demand_heatmap",
+      "rows": 168,
+      "sql_file": "10_ads_demand_heatmap.sql"
+    },
+    {
+      "table": "ads_top_routes",
+      "rows": 25,
+      "sql_file": "11_ads_top_routes.sql"
+    },
+    {
+      "table": "ads_borough_flow",
+      "rows": 61,
+      "sql_file": "12_ads_borough_flow.sql"
+    }
+  ],
+  "total_rows": 445
+}

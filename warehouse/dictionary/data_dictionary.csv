@@ -1,0 +1,237 @@
+﻿layer,table,field,type,name_cn,description
+ODS,ods_yellow_taxi_trips,VendorID,int32,供应商编码,"1=Creative Mobile Technologies, 2=VeriFone"
+ODS,ods_yellow_taxi_trips,tpep_pickup_datetime,timestamp[us],上车时间,原始字段，未清洗
+ODS,ods_yellow_taxi_trips,tpep_dropoff_datetime,timestamp[us],下车时间,原始字段，未清洗
+ODS,ods_yellow_taxi_trips,passenger_count,int64,乘客数,驾驶员录入，可能为空
+ODS,ods_yellow_taxi_trips,trip_distance,double,行程距离（英里）,清洗后 0.1~100
+ODS,ods_yellow_taxi_trips,RatecodeID,int64,费率代码,"1=标准, 2=JFK, 3=Newark, 4= Nassau/Westchester, 5=谈判价, 6=团体"
+ODS,ods_yellow_taxi_trips,store_and_fwd_flag,string,离线暂存标记,
+ODS,ods_yellow_taxi_trips,PULocationID,int32,上车区域 ID,对应 taxi_zone_lookup LocationID
+ODS,ods_yellow_taxi_trips,DOLocationID,int32,下车区域 ID,对应 taxi_zone_lookup LocationID
+ODS,ods_yellow_taxi_trips,payment_type,int64,支付方式代码,
+ODS,ods_yellow_taxi_trips,fare_amount,double,基础车费,
+ODS,ods_yellow_taxi_trips,extra,double,附加费,
+ODS,ods_yellow_taxi_trips,mta_tax,double,MTA 税,
+ODS,ods_yellow_taxi_trips,tip_amount,double,小费,
+ODS,ods_yellow_taxi_trips,tolls_amount,double,过路费,
+ODS,ods_yellow_taxi_trips,improvement_surcharge,double,改善附加费,
+ODS,ods_yellow_taxi_trips,total_amount,double,总金额,清洗后 0~1000
+ODS,ods_yellow_taxi_trips,congestion_surcharge,double,拥堵附加费,
+ODS,ods_yellow_taxi_trips,Airport_fee,double,机场费,JFK/LGA 机场费用
+ODS,ods_yellow_taxi_trips,source_file,string,来源文件,原始 Parquet 文件名
+ODS,ods_yellow_taxi_trips,source_url,string,来源 URL,官方下载直链
+ODS,ods_yellow_taxi_trips,batch_id,string,导入批次号,与 ingest_batches 表对应
+ODS,ods_yellow_taxi_trips,ingested_at,timestamp[ns],导入时间,ODS 写入时间戳
+DWD,dwd_trip_detail,trip_id,string,行程唯一 ID,业务主键，SHA2-256 哈希
+DWD,dwd_trip_detail,vendor_id,int32,供应商编码,同 VendorID
+DWD,dwd_trip_detail,pickup_datetime,timestamp[ns],上车时间,已标准化为 timestamp
+DWD,dwd_trip_detail,dropoff_datetime,timestamp[ns],下车时间,已标准化为 timestamp
+DWD,dwd_trip_detail,passenger_count,int32,乘客数,驾驶员录入，可能为空
+DWD,dwd_trip_detail,trip_distance,double,行程距离（英里）,清洗后 0.1~100
+DWD,dwd_trip_detail,ratecode_id,int32,费率代码,
+DWD,dwd_trip_detail,store_and_fwd_flag,string,离线暂存标记,
+DWD,dwd_trip_detail,pu_location_id,int32,上车区域 ID,
+DWD,dwd_trip_detail,do_location_id,int32,下车区域 ID,
+DWD,dwd_trip_detail,payment_type,int32,支付方式代码,
+DWD,dwd_trip_detail,fare_amount,double,基础车费,
+DWD,dwd_trip_detail,extra,double,附加费,
+DWD,dwd_trip_detail,mta_tax,double,MTA 税,
+DWD,dwd_trip_detail,tip_amount,double,小费,
+DWD,dwd_trip_detail,tolls_amount,double,过路费,
+DWD,dwd_trip_detail,improvement_surcharge,double,改善附加费,
+DWD,dwd_trip_detail,total_amount,double,总金额,清洗后 0~1000
+DWD,dwd_trip_detail,congestion_surcharge,double,拥堵附加费,
+DWD,dwd_trip_detail,airport_fee,double,机场费,
+DWD,dwd_trip_detail,pickup_date,date32[day],上车日期,派生字段，用于日汇总
+DWD,dwd_trip_detail,trip_year,int32,上车年份,派生字段
+DWD,dwd_trip_detail,trip_month,int32,上车月份,派生字段
+DWD,dwd_trip_detail,trip_hour,int32,小时,
+DWD,dwd_trip_detail,weekday_num,int32,星期序号,
+DWD,dwd_trip_detail,weekday_name,string,星期,
+DWD,dwd_trip_detail,is_weekend,bool,是否周末,布尔
+DWD,dwd_trip_detail,time_period,string,时段,
+DWD,dwd_trip_detail,duration_min,double,行程时长（分钟）,下车-上车
+DWD,dwd_trip_detail,avg_speed_mph,double,平均速度（英里/小时）,距离/时长
+DWD,dwd_trip_detail,tip_ratio,double,小费占比,小费/总金额
+DWD,dwd_trip_detail,is_airport_trip,bool,是否机场行程,上车或下车区域属于机场
+DWD,dwd_trip_detail,pu_zone,string,上车区域,
+DWD,dwd_trip_detail,pu_borough,string,上车行政区,
+DWD,dwd_trip_detail,do_zone,string,下车区域,
+DWD,dwd_trip_detail,do_borough,string,下车行政区,
+QUARANTINE,yellow_taxi_rejects,VendorID,int32,供应商编码,"1=Creative Mobile Technologies, 2=VeriFone"
+QUARANTINE,yellow_taxi_rejects,tpep_pickup_datetime,timestamp[ns],上车时间,原始字段，未清洗
+QUARANTINE,yellow_taxi_rejects,tpep_dropoff_datetime,timestamp[ns],下车时间,原始字段，未清洗
+QUARANTINE,yellow_taxi_rejects,passenger_count,int32,乘客数,驾驶员录入，可能为空
+QUARANTINE,yellow_taxi_rejects,trip_distance,double,行程距离（英里）,清洗后 0.1~100
+QUARANTINE,yellow_taxi_rejects,RatecodeID,int32,费率代码,"1=标准, 2=JFK, 3=Newark, 4= Nassau/Westchester, 5=谈判价, 6=团体"
+QUARANTINE,yellow_taxi_rejects,store_and_fwd_flag,string,离线暂存标记,
+QUARANTINE,yellow_taxi_rejects,PULocationID,int32,上车区域 ID,对应 taxi_zone_lookup LocationID
+QUARANTINE,yellow_taxi_rejects,DOLocationID,int32,下车区域 ID,对应 taxi_zone_lookup LocationID
+QUARANTINE,yellow_taxi_rejects,payment_type,int32,支付方式代码,
+QUARANTINE,yellow_taxi_rejects,fare_amount,double,基础车费,
+QUARANTINE,yellow_taxi_rejects,extra,double,附加费,
+QUARANTINE,yellow_taxi_rejects,mta_tax,double,MTA 税,
+QUARANTINE,yellow_taxi_rejects,tip_amount,double,小费,
+QUARANTINE,yellow_taxi_rejects,tolls_amount,double,过路费,
+QUARANTINE,yellow_taxi_rejects,improvement_surcharge,double,改善附加费,
+QUARANTINE,yellow_taxi_rejects,total_amount,double,总金额,清洗后 0~1000
+QUARANTINE,yellow_taxi_rejects,congestion_surcharge,double,拥堵附加费,
+QUARANTINE,yellow_taxi_rejects,Airport_fee,double,机场费,JFK/LGA 机场费用
+QUARANTINE,yellow_taxi_rejects,reject_reason,string,隔离原因,异常分类编码
+QUARANTINE,yellow_taxi_rejects,quarantined_at,timestamp[ns],隔离时间,
+DWS,dws_daily_summary,pickup_date,date32[day],上车日期,派生字段，用于日汇总
+DWS,dws_daily_summary,weekday_name,string,星期,
+DWS,dws_daily_summary,weekday_num,int32,星期序号,
+DWS,dws_daily_summary,is_weekend,bool,是否周末,布尔
+DWS,dws_daily_summary,trip_count,int64,行程量,聚合计数
+DWS,dws_daily_summary,total_revenue,double,总营收,
+DWS,dws_daily_summary,avg_fare,double,平均基础车费,
+DWS,dws_daily_summary,avg_distance,double,平均行程距离（英里）,
+DWS,dws_daily_summary,avg_duration,double,平均行程时长（分钟）,
+DWS,dws_daily_summary,avg_speed,double,平均行程速度（mph）,
+DWS,dws_daily_summary,total_passengers,int64,乘客总量,sum(passenger_count)
+DWS,dws_daily_summary,airport_trip_count,int64,机场行程量,
+DWS,dws_daily_summary,tip_total,double,小费总额,
+DWS,dws_hourly_pattern,trip_hour,int32,小时,
+DWS,dws_hourly_pattern,day_type,string,日类型,工作日/周末
+DWS,dws_hourly_pattern,trip_count,int64,行程量,聚合计数
+DWS,dws_hourly_pattern,avg_revenue,double,平均营收,
+DWS,dws_hourly_pattern,avg_duration,double,平均行程时长（分钟）,
+DWS,dws_hourly_pattern,avg_speed,double,平均行程速度（mph）,
+DWS,dws_hourly_pattern,avg_distance,double,平均行程距离（英里）,
+DWS,dws_hourly_pattern,avg_tip_ratio,double,平均小费占比,
+DWS,dws_monthly_summary,trip_year,int32,上车年份,派生字段
+DWS,dws_monthly_summary,trip_month,int32,上车月份,派生字段
+DWS,dws_monthly_summary,trip_count,int64,行程量,聚合计数
+DWS,dws_monthly_summary,total_revenue,double,总营收,
+DWS,dws_monthly_summary,avg_distance,double,平均行程距离（英里）,
+DWS,dws_monthly_summary,avg_duration,double,平均行程时长（分钟）,
+DWS,dws_monthly_summary,avg_speed,double,平均行程速度（mph）,
+DWS,dws_monthly_summary,avg_fare,double,平均基础车费,
+DWS,dws_monthly_summary,active_days,int64,有数据天数,
+DWS,dws_monthly_summary,avg_passengers,double,平均乘客数,
+DWS,dws_monthly_summary,month_label,string,月份标签,YYYY-MM
+DWS,dws_revenue_summary,payment_type,int32,支付方式代码,
+DWS,dws_revenue_summary,payment_label,string,支付方式名称,中文映射
+DWS,dws_revenue_summary,trip_count,int64,行程量,聚合计数
+DWS,dws_revenue_summary,total_revenue,double,总营收,
+DWS,dws_revenue_summary,tip_total,double,小费总额,
+DWS,dws_revenue_summary,avg_fare,double,平均基础车费,
+DWS,dws_revenue_summary,avg_tip_ratio,double,平均小费占比,
+DWS,dws_revenue_summary,revenue_share_pct,double,营收占比（%）,
+DWS,dws_time_period_summary,time_period,string,时段,
+DWS,dws_time_period_summary,day_type,string,日类型,工作日/周末
+DWS,dws_time_period_summary,trip_count,int64,行程量,聚合计数
+DWS,dws_time_period_summary,avg_speed,double,平均行程速度（mph）,
+DWS,dws_time_period_summary,avg_duration,double,平均行程时长（分钟）,
+DWS,dws_time_period_summary,total_revenue,double,总营收,
+DWS,dws_time_period_summary,avg_revenue,double,平均营收,
+DWS,dws_trip_characteristics,distance_bucket,string,距离分桶,0-1/1-3/3-5/5-10/10-20/20+
+DWS,dws_trip_characteristics,duration_bucket,string,时长分桶,0-5/5-10/10-20/20-40/40-60/60+
+DWS,dws_trip_characteristics,trip_count,int64,行程量,聚合计数
+DWS,dws_trip_characteristics,avg_revenue,double,平均营收,
+DWS,dws_trip_characteristics,avg_speed,double,平均行程速度（mph）,
+DWS,dws_trip_characteristics,avg_passengers,double,平均乘客数,
+DWS,dws_trip_characteristics,share_pct,double,占比（%）,
+DWS,dws_zone_summary,pu_location_id,int32,上车区域 ID,
+DWS,dws_zone_summary,pu_zone,string,上车区域,
+DWS,dws_zone_summary,pu_borough,string,上车行政区,
+DWS,dws_zone_summary,trip_count,int64,行程量,聚合计数
+DWS,dws_zone_summary,total_revenue,double,总营收,
+DWS,dws_zone_summary,avg_distance,double,平均行程距离（英里）,
+DWS,dws_zone_summary,avg_duration,double,平均行程时长（分钟）,
+DWS,dws_zone_summary,avg_speed,double,平均行程速度（mph）,
+DWS,dws_zone_summary,airport_trip_count,int64,机场行程量,
+DWS,dws_zone_summary,demand_rank,int32,需求排名,按行程量降序
+ADS,ads_borough_flow,pu_borough,string,上车行政区,
+ADS,ads_borough_flow,do_borough,string,下车行政区,
+ADS,ads_borough_flow,trip_count,int64,行程量,聚合计数
+ADS,ads_borough_flow,avg_distance,double,平均行程距离（英里）,
+ADS,ads_borough_flow,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_daily_trend,trip_date,date32[day],日期,
+ADS,ads_daily_trend,trip_count,int64,行程量,聚合计数
+ADS,ads_daily_trend,total_revenue,double,总营收,
+ADS,ads_daily_trend,avg_distance,double,平均行程距离（英里）,
+ADS,ads_daily_trend,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_daily_trend,avg_speed,double,平均行程速度（mph）,
+ADS,ads_daily_trend,weekday_name,string,星期,
+ADS,ads_daily_trend,is_weekend,bool,是否周末,布尔
+ADS,ads_demand_heatmap,weekday_num,int32,星期序号,
+ADS,ads_demand_heatmap,weekday_name,string,星期,
+ADS,ads_demand_heatmap,trip_hour,int32,小时,
+ADS,ads_demand_heatmap,trip_count,int64,行程量,聚合计数
+ADS,ads_distance_distribution,distance_bucket,string,距离分桶,0-1/1-3/3-5/5-10/10-20/20+
+ADS,ads_distance_distribution,trip_count,int64,行程量,聚合计数
+ADS,ads_distance_distribution,share_pct,double,占比（%）,
+ADS,ads_distance_distribution,avg_revenue,double,平均营收,
+ADS,ads_hourly_demand,trip_hour,int32,小时,
+ADS,ads_hourly_demand,day_type,string,日类型,工作日/周末
+ADS,ads_hourly_demand,trip_count,int64,行程量,聚合计数
+ADS,ads_hourly_demand,trip_share_pct,double,需求占比（%）,
+ADS,ads_hourly_demand,avg_revenue,double,平均营收,
+ADS,ads_hourly_demand,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_hourly_demand,avg_speed,double,平均行程速度（mph）,
+ADS,ads_kpi_overview,total_trips,int64,总出行次数,
+ADS,ads_kpi_overview,total_revenue,double,总营收,
+ADS,ads_kpi_overview,avg_revenue_per_trip,double,单均收入,
+ADS,ads_kpi_overview,avg_distance,double,平均行程距离（英里）,
+ADS,ads_kpi_overview,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_kpi_overview,avg_speed,double,平均行程速度（mph）,
+ADS,ads_kpi_overview,total_passengers,int64,乘客总量,sum(passenger_count)
+ADS,ads_kpi_overview,airport_trips,int64,机场行程总量,
+ADS,ads_kpi_overview,airport_trip_pct,double,机场行程占比（%）,
+ADS,ads_kpi_overview,tip_rate_pct,double,小费率（%）,小费/营收
+ADS,ads_kpi_overview,date_start,date32[day],数据起始日期,
+ADS,ads_kpi_overview,date_end,date32[day],数据结束日期,
+ADS,ads_kpi_overview,active_days,int64,有数据天数,
+ADS,ads_monthly_trend,month_label,string,月份标签,YYYY-MM
+ADS,ads_monthly_trend,trip_count,int64,行程量,聚合计数
+ADS,ads_monthly_trend,total_revenue,double,总营收,
+ADS,ads_monthly_trend,avg_distance,double,平均行程距离（英里）,
+ADS,ads_monthly_trend,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_monthly_trend,avg_speed,double,平均行程速度（mph）,
+ADS,ads_monthly_trend,active_days,int64,有数据天数,
+ADS,ads_monthly_trend,prev_trip_count,int64,prev_trip_count,
+ADS,ads_monthly_trend,trip_mom_pct,double,行程量环比（%）,
+ADS,ads_monthly_trend,prev_revenue,double,prev_revenue,
+ADS,ads_monthly_trend,revenue_mom_pct,double,营收环比（%）,
+ADS,ads_payment_mix,payment_type,int32,支付方式代码,
+ADS,ads_payment_mix,payment_label,string,支付方式名称,中文映射
+ADS,ads_payment_mix,trip_count,int64,行程量,聚合计数
+ADS,ads_payment_mix,total_revenue,double,总营收,
+ADS,ads_payment_mix,tip_total,double,小费总额,
+ADS,ads_payment_mix,revenue_share_pct,double,营收占比（%）,
+ADS,ads_payment_mix,tip_rate_pct,double,小费率（%）,小费/营收
+ADS,ads_payment_mix,avg_fare,double,平均基础车费,
+ADS,ads_peak_periods,time_period,string,时段,
+ADS,ads_peak_periods,trip_count,int64,行程量,聚合计数
+ADS,ads_peak_periods,trip_share_pct,double,需求占比（%）,
+ADS,ads_peak_periods,avg_speed,double,平均行程速度（mph）,
+ADS,ads_peak_periods,avg_revenue_per_trip,double,单均收入,
+ADS,ads_top_routes,pu_zone,string,上车区域,
+ADS,ads_top_routes,pu_borough,string,上车行政区,
+ADS,ads_top_routes,do_zone,string,下车区域,
+ADS,ads_top_routes,do_borough,string,下车行政区,
+ADS,ads_top_routes,trip_count,int64,行程量,聚合计数
+ADS,ads_top_routes,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_top_routes,avg_distance,double,平均行程距离（英里）,
+ADS,ads_top_routes,avg_revenue,double,平均营收,
+ADS,ads_top_routes,avg_speed,double,平均行程速度（mph）,
+ADS,ads_weekday_vs_weekend,day_type,string,日类型,工作日/周末
+ADS,ads_weekday_vs_weekend,day_count,int64,天数,
+ADS,ads_weekday_vs_weekend,avg_daily_trips,double,日均行程量,
+ADS,ads_weekday_vs_weekend,avg_distance,double,平均行程距离（英里）,
+ADS,ads_weekday_vs_weekend,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_weekday_vs_weekend,avg_speed,double,平均行程速度（mph）,
+ADS,ads_weekday_vs_weekend,avg_revenue_per_trip,double,单均收入,
+ADS,ads_weekday_vs_weekend,total_revenue,double,总营收,
+ADS,ads_weekday_vs_weekend,avg_passengers,double,平均乘客数,
+ADS,ads_zone_ranking,demand_rank,int32,需求排名,按行程量降序
+ADS,ads_zone_ranking,pu_location_id,int32,上车区域 ID,
+ADS,ads_zone_ranking,pu_zone,string,上车区域,
+ADS,ads_zone_ranking,pu_borough,string,上车行政区,
+ADS,ads_zone_ranking,trip_count,int64,行程量,聚合计数
+ADS,ads_zone_ranking,total_revenue,double,总营收,
+ADS,ads_zone_ranking,avg_distance,double,平均行程距离（英里）,
+ADS,ads_zone_ranking,avg_duration,double,平均行程时长（分钟）,
+ADS,ads_zone_ranking,trip_share_pct,double,需求占比（%）,

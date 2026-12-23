@@ -1,0 +1,42 @@
+{
+  "input_rows": 9184665,
+  "tables": {
+    "dws_daily_summary": 91,
+    "dws_monthly_summary": 3,
+    "dws_hourly_pattern": 48,
+    "dws_zone_summary": 261,
+    "dws_revenue_summary": 5,
+    "dws_trip_characteristics": 36,
+    "dws_time_period_summary": 10
+  },
+  "total_output_rows": 454,
+  "month_profile": [
+    {
+      "month_label": "2024-01",
+      "trip_count": 2861494,
+      "total_revenue": 78133552.03,
+      "avg_distance": 3.3,
+      "avg_duration": 15.78,
+      "avg_speed": 11.56,
+      "active_days": 31
+    },
+    {
+      "month_label": "2024-02",
+      "trip_count": 2893404,
+      "total_revenue": 78717732.97,
+      "avg_distance": 3.23,
+      "avg_duration": 16.15,
+      "avg_speed": 11.18,
+      "active_days": 29
+    },
+    {
+      "month_label": "2024-03",
+      "trip_count": 3429767,
+      "total_revenue": 95442743.17,
+      "avg_distance": 3.37,
+      "avg_duration": 16.85,
+      "avg_speed": 11.21,
+      "active_days": 31
+    }
+  ]
+}

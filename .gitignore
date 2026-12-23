@@ -1,0 +1,38 @@
+# 虚拟环境与依赖
+.venv/
+install.log
+
+# 环境变量（含本机路径，不入库）
+.env
+
+# 原始数据与数据湖（体积大，可重新下载/计算）
+data/raw/*
+data/ods/*
+data/dwd/*
+data/dws/*
+data/ads/*
+data/quarantine/*
+!data/raw/_manifest.json
+
+# 元数据库与 Spark 临时目录
+metadata/*.db
+metadata/spark_tmp/
+metadata/_smoke*
+
+# 运行日志（体积大、可按需重跑生成）
+logs/*.log
+logs/*.out
+download.log
+
+# 大体积数据产物（可通过脚本重建；报告与截图入库作为证据）
+reports/sql_results/*.csv
+reports/quality/quality_*.json
+reports/performance/performance_benchmark.json
+
+# Python 缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Streamlit
+.streamlit/secrets.toml

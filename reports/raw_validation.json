@@ -1,0 +1,56 @@
+{
+  "dataset_id": "nyc_tlc_yellow_taxi",
+  "dataset_name": "NYC TLC Yellow Taxi Trip Records",
+  "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "validated_at": "2026-12-23T23:15:47",
+  "file_count": 3,
+  "total_rows": 9554778,
+  "months": [
+    "2024-01",
+    "2024-02",
+    "2024-03"
+  ],
+  "files": [
+    {
+      "file_name": "yellow_tripdata_2024-01.parquet",
+      "rows": 2964624,
+      "row_groups": 3,
+      "size_mb": 49.96,
+      "columns": 19,
+      "missing_columns": [],
+      "extra_columns": [],
+      "pickup_range": null,
+      "dropoff_range": null,
+      "schema_ok": true
+    },
+    {
+      "file_name": "yellow_tripdata_2024-02.parquet",
+      "rows": 3007526,
+      "row_groups": 3,
+      "size_mb": 50.35,
+      "columns": 19,
+      "missing_columns": [],
+      "extra_columns": [],
+      "pickup_range": null,
+      "dropoff_range": null,
+      "schema_ok": true
+    },
+    {
+      "file_name": "yellow_tripdata_2024-03.parquet",
+      "rows": 3582628,
+      "row_groups": 4,
+      "size_mb": 60.08,
+      "columns": 19,
+      "missing_columns": [],
+      "extra_columns": [],
+      "pickup_range": null,
+      "dropoff_range": null,
+      "schema_ok": true
+    }
+  ],
+  "zone_lookup": {
+    "exists": true,
+    "size_bytes": 12331
+  },
+  "all_schema_ok": true
+}

@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-12-23T23:39:55",
+  "input_rows": 9554778,
+  "valid_after_rules": 9184666,
+  "rejected_rows": 370112,
+  "duplicate_removed": 1,
+  "output_rows": 9184665,
+  "reject_rate_pct": 3.874,
+  "duplicate_rate_pct": 0.0,
+  "pass_rate_pct": 96.126,
+  "reject_reasons": {
+    "DISTANCE_OUT_OF_RANGE": {
+      "count": 165918,
+      "label": "行程距离异常",
+      "share_pct": 1.736
+    },
+    "AMOUNT_OUT_OF_RANGE": {
+      "count": 118466,
+      "label": "金额异常",
+      "share_pct": 1.24
+    },
+    "DURATION_OUT_OF_RANGE": {
+      "count": 82852,
+      "label": "行程时长异常",
+      "share_pct": 0.867
+    },
+    "INVALID_TIME_ORDER": {
+      "count": 2801,
+      "label": "下车时间不晚于上车时间",
+      "share_pct": 0.029
+    },
+    "PICKUP_OUT_OF_MONTH": {
+      "count": 56,
+      "label": "上车时间超出所属月份窗口",
+      "share_pct": 0.001
+    },
+    "PASSENGER_OUT_OF_RANGE": {
+      "count": 19,
+      "label": "乘客数量异常",
+      "share_pct": 0.0
+    }
+  },
+  "raw_null_counts": {
+    "PULocationID": 0,
+    "DOLocationID": 0,
+    "tpep_pickup_datetime": 0,
+    "total_amount": 0,
+    "passenger_count": 751962,
+    "trip_distance": 0
+  },
+  "rules": [
+    "REQUIRED_NULL",
+    "INVALID_TIME_ORDER",
+    "PICKUP_OUT_OF_MONTH",
+    "DURATION_OUT_OF_RANGE",
+    "DISTANCE_OUT_OF_RANGE",
+    "AMOUNT_OUT_OF_RANGE",
+    "PASSENGER_OUT_OF_RANGE",
+    "INVALID_LOCATION"
+  ]
+}

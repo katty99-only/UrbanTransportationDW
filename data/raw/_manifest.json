@@ -1,0 +1,46 @@
+{
+  "dataset_id": "nyc_tlc_yellow_taxi",
+  "dataset_name": "NYC TLC Yellow Taxi Trip Records",
+  "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "files": [
+    {
+      "dataset_id": "nyc_tlc_yellow_taxi",
+      "month": "2024-01",
+      "file_name": "yellow_tripdata_2024-01.parquet",
+      "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-01.parquet",
+      "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "size_bytes": 49961641,
+      "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+      "download_time": "2026-12-23T23:01:57"
+    },
+    {
+      "dataset_id": "nyc_tlc_yellow_taxi",
+      "month": "2024-02",
+      "file_name": "yellow_tripdata_2024-02.parquet",
+      "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-02.parquet",
+      "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "size_bytes": 50349284,
+      "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+      "download_time": "2026-12-23T23:05:39"
+    },
+    {
+      "dataset_id": "nyc_tlc_yellow_taxi",
+      "month": "2024-03",
+      "file_name": "yellow_tripdata_2024-03.parquet",
+      "source_url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-03.parquet",
+      "source_page": "https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+      "size_bytes": 60078280,
+      "sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+      "download_time": "2026-12-23T23:12:12"
+    }
+  ],
+  "zone_lookup": {
+    "file_name": "taxi_zone_lookup.csv",
+    "source_url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv",
+    "size_bytes": 12331,
+    "sha256": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "download_time": "2026-12-23T23:12:15"
+  },
+  "updated_at": "2026-12-23T23:12:15",
+  "data_dictionary_url": "https://d37ci6vzurychx.cloudfront.net/misc/taxi_trip_data_dictionary.pdf"
+}

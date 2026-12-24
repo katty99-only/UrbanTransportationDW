@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "item": "本地开发环境配置成功",
+      "pass": true,
+      "evidence": "Python 3.11.5；pyspark 4.0.5、streamlit 1.69.0、plotly 7.2.0、pandas 3.1.2、pyarrow 26.0.1、pytest 9.2.0、playwright 1.66.1"
+    },
+    {
+      "item": "真实交通数据获取成功",
+      "pass": true,
+      "evidence": "6 批 NYC TLC 原始文件，累计 19,109,556 行"
+    },
+    {
+      "item": "ODS 原始数据层完成",
+      "pass": true,
+      "evidence": "10 个 parquet 分区，9,554,778 行，187.01 MB"
+    },
+    {
+      "item": "DWD 数据清洗层完成",
+      "pass": true,
+      "evidence": "24 个 parquet 分区，9,184,665 行，860.26 MB"
+    },
+    {
+      "item": "DWS 汇总数据层完成",
+      "pass": true,
+      "evidence": "7 个 parquet 分区，454 行，0.04 MB"
+    },
+    {
+      "item": "ADS 应用数据层完成",
+      "pass": true,
+      "evidence": "12 个 parquet 分区，445 行，0.04 MB"
+    },
+    {
+      "item": "PySpark 真实计算成功",
+      "pass": true,
+      "evidence": "task_log 记录 11 次 Spark 构建任务，状态均为 success"
+    },
+    {
+      "item": "至少 20 个 SQL 查询通过",
+      "pass": true,
+      "evidence": "25 个查询全部 success（50 次执行），最近一轮 25 条耗时 43.1 s"
+    },
+    {
+      "item": "数据质量监控完成",
+      "pass": true,
+      "evidence": "最新批次 qc_20261223_234225：22/22 通过，2026-12-23 23:42:54.075101"
+    },
+    {
+      "item": "交互式分析平台完成",
+      "pass": true,
+      "evidence": "9 个页面，8501 端口在监听，9 张页面截图"
+    },
+    {
+      "item": "性能对比实验完成",
+      "pass": true,
+      "evidence": "pandas/hourly_agg_1_month: 0.16s / 424MB；pandas/hourly_agg_3_months: 0.55s / 939MB；pyspark/hourly_agg_1_month: 0.95s / 1356MB；pyspark/hourly_agg_3_months: 0.87s / 1469MB"
+    },
+    {
+      "item": "自动化测试通过",
+      "pass": true,
+      "evidence": "6 个测试文件；最近一次 pytest 66 项全绿（日志 pytest_ui_upgrade.out）"
+    },
+    {
+      "item": "本地部署成功",
+      "pass": true,
+      "evidence": "streamlit 常驻 8501，HTTP 200（/ 与子页面）"
+    },
+    {
+      "item": "项目文档和演示材料完成",
+      "pass": true,
+      "evidence": "docs/ 共 11 篇：architecture.md、data_dictionary.md、database_design.md、demo_video_script.md、deployment.md、environment_check.md、etl_design.md、performance_report.md、resume_bullet.md、test_report.md、ui_upgrade.md"
+    }
+  ]
+}

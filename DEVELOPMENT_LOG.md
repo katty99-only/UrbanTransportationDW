@@ -155,10 +155,12 @@
 
 | 规模 | Pandas | PySpark | 倍数 |
 |---|---|---|---|
-| 1 个月 296 万行 | 0.16 s / 365 MB | 2.68 s / 1.36 GB | 17.11× |
-| 3 个月 955 万行 | 0.51 s / 888 MB | 0.99 s / 1.47 GB | 1.93× |
+| 1 个月 296 万行 | 0.16 s / 424 MB | 0.95 s / 1.36 GB | 5.82× |
+| 3 个月 955 万行 | 0.55 s / 939 MB | 0.87 s / 1.47 GB | 1.58× |
 
-**结论（如实记录）**：本机小数据下 Pandas 更快，Spark 的固定开销随规模从 17.1× 摊薄到 1.9×；未夸大 Spark 性能，限制条件写入 `docs/performance_report.md`。
+> 口径：耗时取 3 次中位数，内存取 3 次峰值最大值（与 docs/performance_report.md 一致）。
+
+**结论（如实记录）**：本机小数据下 Pandas 更快，Spark 的固定开销随规模从 5.8× 摊薄到 1.6×；未夸大 Spark 性能，限制条件写入 `docs/performance_report.md`。
 
 ---
 
@@ -205,3 +207,21 @@
 
 **清理**：删除 8 个临时诊断脚本与 2 个 smoke parquet。
 
+
+---
+
+## 第 13 轮：看板 UI/UX 视觉升级（不重建、不改后端）
+
+**范围**：只改前端呈现层，`etl/`、`spark/`、`analytics/`、`monitoring/`、`sql/`、`tests/`、`data/`、`metadata/utdw.db` 未改动。
+
+**设计系统**：新建 `.streamlit/config.toml`（light / 主色 #2563EB / 底 #F6F8FB）；`dashboard/components.py` 重写为约 500 行的组件库（色彩令牌、CSS、页头/区块/白卡/指标卡/表格/空态/提示/页脚、Plotly 主题、`pad_xaxis`、`pipeline_flow`、`dual_axis_layout`、`dt_short`），9 个页面全部改为调用组件。
+
+**逐页改造**：首页（8 指标卡 + 关键业务结论 + 4 组图表）、数据管理（键值表 + 批次卡 + 校验表）、ETL（4 卡 + 异常/空值并排 + 规则表）、数据仓库（分层卡 + 血缘链路 + 存储横条 + schema）、SQL 中心（筛选 + 明细 + 结果下载）、时空（筛选 + 热力图 + Top20 + 矩阵 + OD）、质量（22 项 + 通过率 + 异常结构 + 历史）、性能（中位数口径 4 卡 + 对比图 + 倍率 + 任务）、项目说明（规模卡 + 分区说明）。
+
+**修掉的缺陷**：侧栏塌成 1px（隐藏 toolbar 过宽）、`show` 漏导入、`height=None` 报错、`fmt_int`/`MUTED`/`pad_xaxis` 漏导入、血缘 `KeyError: 'tables'`、条外数值被裁切、月度 X 轴按日期型渲染、双轴柱被右轴挤占、Sankey 标签重叠、存储 0.0 MB 显示、倍率表空列、数据集注册横向溢出。
+
+**截图与对比**：`scripts/capture_dashboard.py`（Playwright + 本机 Edge）输出 1600×1000 视口、1600×2400 整页、1280×900 窄屏三套截图与 `reports/ui_layout_check.json` 体检；`scripts/make_ui_compare.py` 生成 `reports/ui_compare/` 逐页前后对比与九页总览。
+
+**回归**：`pytest -q` 66 passed（`logs/pytest_ui_upgrade.out`）；9 页 errs / overflow 全空。
+
+**文档**：新增 `docs/ui_upgrade.md`；README 截图索引改为改造后；requirements 补 `playwright==1.66.1`（仅截图脚本用）。

@@ -116,22 +116,30 @@ python scripts\start_app.py            # http://localhost:8501
 | `docs/data_dictionary.md` | 真实 schema 生成的字段字典 |
 | `docs/test_report.md` | 测试用例与结果 |
 | `docs/performance_report.md` | Pandas vs PySpark 实测 |
+| `docs/ui_upgrade.md` | 看板视觉规范、逐页改造清单与回归结果 |
 | `docs/deployment.md` | 本机部署与换机重部署步骤 |
 | `docs/demo_video_script.md` | 演示视频分镜脚本 |
 | `docs/resume_bullet.md` | 可写入简历的项目描述 |
 
 ## 八、界面截图
 
+改造后截图（1600×1000 视口，真实业务数据）：
+
 | 页面 | 截图 |
 |---|---|
-| 首页总览 | `reports/screenshots/01_首页总览.png` |
-| 数据管理 | `reports/screenshots/02_数据管理.png` |
-| ETL 任务 | `reports/screenshots/03_ETL任务.png` |
-| 数据仓库 | `reports/screenshots/04_数据仓库.png` |
-| SQL 分析中心 | `reports/screenshots/05_SQL分析中心.png` |
-| 时空分析 | `reports/screenshots/06_时空分析.png` |
-| 数据质量 | `reports/screenshots/07_数据质量.png` |
-| 性能与监控 | `reports/screenshots/08_性能与监控.png` |
+| 首页总览 | `reports/screenshots_v2/01_首页总览.png` |
+| 数据管理 | `reports/screenshots_v2/02_数据管理.png` |
+| ETL 任务 | `reports/screenshots_v2/03_ETL任务.png` |
+| 数据仓库 | `reports/screenshots_v2/04_数据仓库.png` |
+| SQL 分析中心 | `reports/screenshots_v2/05_SQL分析中心.png` |
+| 时空分析 | `reports/screenshots_v2/06_时空分析.png` |
+| 数据质量 | `reports/screenshots_v2/07_数据质量.png` |
+| 性能与监控 | `reports/screenshots_v2/08_性能与监控.png` |
+| 项目说明 | `reports/screenshots_v2/09_项目说明.png` |
+
+其他截图目录：`reports/screenshots_v2/tall/`（1600×2400 整页）、`reports/screenshots_v2/narrow1280/`（1280×900 窄屏）、
+`reports/ui_compare/`（改造前后逐页对比 + 九页总览）；改造前基线保留在 `reports/screenshots/`。
+UI 视觉规范与升级说明见 `docs/ui_upgrade.md`。
 
 ## 九、验证结果
 

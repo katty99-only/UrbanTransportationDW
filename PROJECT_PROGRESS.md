@@ -78,3 +78,11 @@
 ## 八、下一步
 
 按用户后续指令扩展月份或调整展示；当前版本已满足 14 项验收标准。
+
+## 九、UI/UX 视觉升级（第 13 轮，已完成）
+
+- 设计系统落地：`.streamlit/config.toml` + `dashboard/components.py` 组件库，9 个页面统一页头、指标卡、白卡面板、表格、图表主题。
+- 逐页改造：首页 / 数据管理 / ETL / 数据仓库 / SQL 中心 / 时空 / 质量 / 性能 / 项目说明，全部图表使用真实 ADS 与元数据结果。
+- 修复缺陷 13 项（侧栏塌陷、条外数值裁切、月度轴类型、双轴挤占、Sankey 标签重叠、空列与横向溢出等），详见 `docs/ui_upgrade.md`。
+- 证据：`reports/screenshots_v2/`（1600×1000、`tall/` 1600×2400、`narrow1280/` 1280×900）、`reports/ui_compare/`（逐页前后对比 + 九页总览）、`reports/ui_layout_check.json`。
+- 回归：`pytest -q` 66 passed。

@@ -12,3 +12,5 @@ python-dotenv==1.2.4
 requests==2.34.2
 psutil==7.2.2
 pytest==9.2.0
+# 仅用于截图/布局体检脚本 scripts/capture_dashboard.py（驱动本机 Edge，不下载内核）
+playwright==1.66.1

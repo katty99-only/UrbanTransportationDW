@@ -36,3 +36,5 @@ __pycache__/
 
 # Streamlit
 .streamlit/secrets.toml
+logs/*.err
+logs/streamlit*.err
